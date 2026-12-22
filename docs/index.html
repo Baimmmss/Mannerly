@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>101 command-line tools, scored on their manners</title>
+<meta name="description" content="How 101 well-known CLIs behave for people, scripts and coding agents, scored from 0 to 100 by mannerly.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfb,#111614);--ink:light-dark(#17201c,#e6ece8);--mute:light-dark(#56635c,#9aa8a0);
+--line:light-dark(#d9e0dc,#2a332e);--hot:light-dark(#a3341f,#f0937f);--go:light-dark(#17663f,#6fcf9d)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:56px 20px 80px}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px;max-width:18ch;text-wrap:balance}
+p{max-width:65ch}a{color:var(--go)}code{font:.92em ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 32px;margin:32px 0;padding:0;list-style:none}
+.facts li{border-top:2px solid var(--ink);padding-top:10px}.facts b{display:block;font-size:2rem;line-height:1.2;font-variant-numeric:tabular-nums}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{font:inherit;width:min(100%,320px);padding:10px 12px;border:1px solid var(--mute);border-radius:6px;background:transparent;color:inherit}
+.wrap{overflow-x:auto;margin-top:16px}table{border-collapse:collapse;width:100%;min-width:640px;font-variant-numeric:tabular-nums}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;font-weight:400}
+tbody th,thead th:nth-child(2){text-align:left;width:46%}
+thead button{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:6px 0;cursor:pointer}
+th[aria-sort=ascending] button::after{content:" ↑"}th[aria-sort=descending] button::after{content:" ↓"}
+summary{cursor:pointer}small{color:var(--mute)}details ul{padding-left:18px;margin:10px 0}details li{margin:6px 0}
+.f span{color:var(--hot)}.w span{color:var(--mute)}
+:focus-visible{outline:2px solid var(--go);outline-offset:3px}
+</style></head><body><main>
+<h1>101 command-line tools, scored on their manners</h1>
+<p><a href="https://github.com/Baimmmss/mannerly">mannerly</a> runs a command about 20 times: in a pipe, in a real terminal, and with its output cut off. It checks what scripts, CI and coding agents depend on, then gives a score from 0 to 100. Open any tool to see what happened.</p>
+<ul class="facts">
+<li><b>6</b>accept a flag that doesn't exist without an error</li>
+<li><b>13</b>still print color when <code>NO_COLOR</code> is set</li>
+<li><b>62</b>show no example in <code>--help</code></li>
+<li><b>10</b>fail nothing at all</li></ul>
+<label for="q">Find a tool</label><input id="q" type="search" autocomplete="off">
+<p id="count" role="status"></p>
+<div class="wrap" tabindex="0" role="region" aria-label="Scores"><table><thead><tr>
+<th scope="col" aria-sort="descending"><button type="button">Score</button></th><th scope="col"><button type="button">Tool</button></th><th scope="col"><button type="button">Help</button></th><th scope="col"><button type="button">Errors</button></th><th scope="col"><button type="button">Output</button></th><th scope="col"><button type="button">Robustness</button></th><th scope="col"><button type="button">Failed</button></th>
+</tr></thead><tbody>
+<tr data-name="fd"><td data-v="100"><strong>100</strong></td>
+<th scope="row" data-v="fd"><details><summary><code>fd</code> <small>10.5.2</small></summary>
+<p>Passed every check.</p>
+<p>Reproduce: <code>mannerly fd</code></p></details></th>
+<td data-v="100">100</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="0">0</td></tr>
+<tr data-name="jq"><td data-v="100"><strong>100</strong></td>
+<th scope="row" data-v="jq"><details><summary><code>jq</code> <small>1.7.1-apple</small></summary>
+<p>Passed every check.</p>
+<p>Reproduce: <code>mannerly jq</code></p></details></th>
+<td data-v="100">100</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="0">0</td></tr>
+<tr data-name="brew"><td data-v="99"><strong>99</strong></td>
+<th scope="row" data-v="brew"><details><summary><code>brew</code> <small>7.0.22</small></summary>
+<ul><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly brew</code></p></details></th>
+<td data-v="100">100</td><td data-v="98">98</td><td data-v="98">98</td><td data-v="100">100</td><td data-v="0">0</td></tr>
+<tr data-name="cargo"><td data-v="99"><strong>99</strong></td>
+<th scope="row" data-v="cargo"><details><summary><code>cargo</code> <small>1.96.0</small></summary>
+<ul><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly cargo</code></p></details></th>
+<td data-v="99">99</td><td data-v="98">98</td><td data-v="98">98</td><td data-v="100">100</td><td data-v="0">0</td></tr>
+<tr data-name="hyperfine"><td data-v="99"><strong>99</strong></td>
+<th scope="row" data-v="hyperfine"><details><summary><code>hyperfine</code> <small>2.0.0</small></summary>
+<ul><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li></ul>
+<p>Reproduce: <code>mannerly hyperfine</code></p></details></th>
+<td data-v="98">98</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="0">0</td></tr>
+<tr data-name="claude"><td data-v="97"><strong>97</strong></td>
+<th scope="row" data-v="claude"><details><summary><code>claude</code> <small>2.1.326</small></summary>
+<p>Not run without arguments, because that could deploy, install or start a session.</p><ul><li class="w"><b>Help fits in 100 columns when piped</b> <span>Warning: 1 line is wider than 100 columns (widest 117)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Plain text when TERM=dumb</b> <span>Warning: TERM=dumb claude --help still prints escape codes</span></li></ul>
+<p>Reproduce: <code>mannerly --no-bare claude</code></p></details></th>
+<td data-v="96">96</td><td data-v="98">98</td><td data-v="95">95</td><td data-v="100">100</td><td data-v="0">0</td></tr>
+<tr data-name="esbuild"><td data-v="97"><strong>97</strong></td>
+<th scope="row" data-v="esbuild"><details><summary><code>esbuild</code> <small>0.28.2</small></summary>
+<ul><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="f"><b>Plain text when TERM=dumb</b> <span>Failed: TERM=dumb esbuild --help still prints color</span></li></ul>
+<p>Reproduce: <code>mannerly esbuild</code></p></details></th>
+<td data-v="100">100</td><td data-v="98">98</td><td data-v="92">92</td><td data-v="100">100</td><td data-v="1">1</td></tr>
+<tr data-name="just"><td data-v="97"><strong>97</strong></td>
+<th scope="row" data-v="just"><details><summary><code>just</code> <small>1.60.0</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li></ul>
+<p>Reproduce: <code>mannerly just</code></p></details></th>
+<td data-v="90">90</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="1">1</td></tr>
+<tr data-name="typst"><td data-v="97"><strong>97</strong></td>
+<th scope="row" data-v="typst"><details><summary><code>typst</code> <small>0.15.1</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly typst</code></p></details></th>
+<td data-v="91">91</td><td data-v="100">100</td><td data-v="98">98</td><td data-v="100">100</td><td data-v="1">1</td></tr>
+<tr data-name="zoxide"><td data-v="97"><strong>97</strong></td>
+<th scope="row" data-v="zoxide"><details><summary><code>zoxide</code> <small>0.10.0</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly zoxide</code></p></details></th>
+<td data-v="91">91</td><td data-v="100">100</td><td data-v="98">98</td><td data-v="100">100</td><td data-v="1">1</td></tr>
+<tr data-name="ast-grep"><td data-v="96"><strong>96</strong></td>
+<th scope="row" data-v="ast-grep"><details><summary><code>ast-grep</code> <small>0.51.4</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly ast-grep</code></p></details></th>
+<td data-v="90">90</td><td data-v="100">100</td><td data-v="98">98</td><td data-v="100">100</td><td data-v="1">1</td></tr>
+<tr data-name="curl"><td data-v="96"><strong>96</strong></td>
+<th scope="row" data-v="curl"><details><summary><code>curl</code> <small>8.7.1</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li></ul>
+<p>Reproduce: <code>mannerly curl</code></p></details></th>
+<td data-v="89">89</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="1">1</td></tr>
+<tr data-name="gem"><td data-v="96"><strong>96</strong></td>
+<th scope="row" data-v="gem"><details><summary><code>gem</code> <small>3.0.3.1</small></summary>
+<ul><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 239 ms for <code>gem --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly gem</code></p></details></th>
+<td data-v="100">100</td><td data-v="98">98</td><td data-v="97">97</td><td data-v="79">79</td><td data-v="0">0</td></tr>
+<tr data-name="node"><td data-v="96"><strong>96</strong></td>
+<th scope="row" data-v="node"><details><summary><code>node</code> <small>22.22.3</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 9</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly node</code></p></details></th>
+<td data-v="90">90</td><td data-v="98">98</td><td data-v="97">97</td><td data-v="100">100</td><td data-v="1">1</td></tr>
+<tr data-name="ruff"><td data-v="96"><strong>96</strong></td>
+<th scope="row" data-v="ruff"><details><summary><code>ruff</code> <small>0.17.8</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly ruff</code></p></details></th>
+<td data-v="90">90</td><td data-v="100">100</td><td data-v="98">98</td><td data-v="100">100</td><td data-v="1">1</td></tr>
+<tr data-name="sqlfluff"><td data-v="96"><strong>96</strong></td>
+<th scope="row" data-v="sqlfluff"><details><summary><code>sqlfluff</code> <small>4.6.1</small></summary>
+<ul><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 412 ms for <code>sqlfluff --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly sqlfluff</code></p></details></th>
+<td data-v="99">99</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="79">79</td><td data-v="0">0</td></tr>
+<tr data-name="starship"><td data-v="96"><strong>96</strong></td>
+<th scope="row" data-v="starship"><details><summary><code>starship</code> <small>1.28.1</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly starship</code></p></details></th>
+<td data-v="90">90</td><td data-v="100">100</td><td data-v="98">98</td><td data-v="100">100</td><td data-v="1">1</td></tr>
+<tr data-name="uv"><td data-v="96"><strong>96</strong></td>
+<th scope="row" data-v="uv"><details><summary><code>uv</code> <small>0.11.16</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly uv</code></p></details></th>
+<td data-v="90">90</td><td data-v="100">100</td><td data-v="98">98</td><td data-v="100">100</td><td data-v="1">1</td></tr>
+<tr data-name="wget"><td data-v="96"><strong>96</strong></td>
+<th scope="row" data-v="wget"><details><summary><code>wget</code> <small>1.25.0</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help fits in 100 columns when piped</b> <span>Warning: 6 lines are wider than 100 columns (widest 110)</span></li></ul>
+<p>Reproduce: <code>mannerly wget</code></p></details></th>
+<td data-v="87">87</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="1">1</td></tr>
+<tr data-name="cmake"><td data-v="95"><strong>95</strong></td>
+<th scope="row" data-v="cmake"><details><summary><code>cmake</code> <small>4.4.4</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly cmake</code></p></details></th>
+<td data-v="89">89</td><td data-v="98">98</td><td data-v="97">97</td><td data-v="100">100</td><td data-v="1">1</td></tr>
+<tr data-name="fzf"><td data-v="95"><strong>95</strong></td>
+<th scope="row" data-v="fzf"><details><summary><code>fzf</code> <small>0.76.0</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Doesn&#x27;t hang without a terminal</b> <span>Warning: <code>fzf</code> kept running with no terminal (fine for servers; otherwise exit or print help)</span></li></ul>
+<p>Reproduce: <code>mannerly fzf</code></p></details></th>
+<td data-v="90">90</td><td data-v="100">100</td><td data-v="97">97</td><td data-v="92">92</td><td data-v="1">1</td></tr>
+<tr data-name="gh"><td data-v="95"><strong>95</strong></td>
+<th scope="row" data-v="gh"><details><summary><code>gh</code> <small>2.108.0</small></summary>
+<ul><li class="w"><b>Help fits in 100 columns when piped</b> <span>Warning: 1 line is wider than 100 columns (widest 110)</span></li><li class="w"><b>Errors are short</b> <span>Warning: printed 38 lines for one bad flag</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Typos in subcommands get a suggestion</b> <span>Warning: <code>gh acecssibility</code> doesn&#x27;t suggest <code>accessibility</code></span></li><li class="w"><b>Plain text when TERM=dumb</b> <span>Warning: TERM=dumb gh --help still prints escape codes</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly gh</code></p></details></th>
+<td data-v="97">97</td><td data-v="91">91</td><td data-v="92">92</td><td data-v="100">100</td><td data-v="0">0</td></tr>
+<tr data-name="git"><td data-v="95"><strong>95</strong></td>
+<th scope="row" data-v="git"><details><summary><code>git</code> <small>2.52.0</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 129</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly git</code></p></details></th>
+<td data-v="90">90</td><td data-v="98">98</td><td data-v="97">97</td><td data-v="100">100</td><td data-v="1">1</td></tr>
+<tr data-name="java"><td data-v="95"><strong>95</strong></td>
+<th scope="row" data-v="java"><details><summary><code>java</code> <small>17.0.18</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly java</code></p></details></th>
+<td data-v="89">89</td><td data-v="98">98</td><td data-v="97">97</td><td data-v="100">100</td><td data-v="1">1</td></tr>
+<tr data-name="make"><td data-v="95"><strong>95</strong></td>
+<th scope="row" data-v="make"><details><summary><code>make</code> <small>3.81</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Errors are short</b> <span>Warning: printed 44 lines for one bad flag</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly make</code></p></details></th>
+<td data-v="89">89</td><td data-v="97">97</td><td data-v="97">97</td><td data-v="100">100</td><td data-v="1">1</td></tr>
+<tr data-name="markdownlint"><td data-v="95"><strong>95</strong></td>
+<th scope="row" data-v="markdownlint"><details><summary><code>markdownlint</code> <small>0.50.1</small></summary>
+<ul><li class="w"><b>Help fits in 100 columns when piped</b> <span>Warning: 2 lines are wider than 100 columns (widest 107)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 336 ms for <code>markdownlint --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly markdownlint</code></p></details></th>
+<td data-v="95">95</td><td data-v="98">98</td><td data-v="100">100</td><td data-v="79">79</td><td data-v="0">0</td></tr>
+<tr data-name="rsync"><td data-v="95"><strong>95</strong></td>
+<th scope="row" data-v="rsync"><details><summary><code>rsync</code> <small>2.6.9</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly rsync</code></p></details></th>
+<td data-v="89">89</td><td data-v="98">98</td><td data-v="97">97</td><td data-v="100">100</td><td data-v="1">1</td></tr>
+<tr data-name="vim"><td data-v="95"><strong>95</strong></td>
+<th scope="row" data-v="vim"><details><summary><code>vim</code> <small>9.1</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly vim</code></p></details></th>
+<td data-v="89">89</td><td data-v="98">98</td><td data-v="97">97</td><td data-v="100">100</td><td data-v="1">1</td></tr>
+<tr data-name="perl"><td data-v="94"><strong>94</strong></td>
+<th scope="row" data-v="perl"><details><summary><code>perl</code> <small>5.34.1</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 29</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Never waits silently</b> <span>Warning: <code>perl</code> waits with a blank screen</span></li></ul>
+<p>Reproduce: <code>mannerly perl</code></p></details></th>
+<td data-v="89">89</td><td data-v="98">98</td><td data-v="97">97</td><td data-v="95">95</td><td data-v="1">1</td></tr>
+<tr data-name="prettier"><td data-v="94"><strong>94</strong></td>
+<th scope="row" data-v="prettier"><details><summary><code>prettier</code> <small>3.10.3</small></summary>
+<ul><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 10 lines are wider than 100 columns (widest 181)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 154 ms for <code>prettier --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly prettier</code></p></details></th>
+<td data-v="92">92</td><td data-v="100">100</td><td data-v="98">98</td><td data-v="79">79</td><td data-v="1">1</td></tr>
+<tr data-name="python3"><td data-v="94"><strong>94</strong></td>
+<th scope="row" data-v="python3"><details><summary><code>python3</code> <small>3.13.2</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 1 line is wider than 100 columns (widest 152)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly python3</code></p></details></th>
+<td data-v="82">82</td><td data-v="100">100</td><td data-v="97">97</td><td data-v="100">100</td><td data-v="2">2</td></tr>
+<tr data-name="ruby"><td data-v="94"><strong>94</strong></td>
+<th scope="row" data-v="ruby"><details><summary><code>ruby</code> <small>2.6.10p210</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Never waits silently</b> <span>Warning: <code>ruby</code> waits with a blank screen</span></li></ul>
+<p>Reproduce: <code>mannerly ruby</code></p></details></th>
+<td data-v="89">89</td><td data-v="98">98</td><td data-v="97">97</td><td data-v="95">95</td><td data-v="1">1</td></tr>
+<tr data-name="cookiecutter"><td data-v="93"><strong>93</strong></td>
+<th scope="row" data-v="cookiecutter"><details><summary><code>cookiecutter</code> <small>2.7.1</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 363 ms for <code>cookiecutter --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly cookiecutter</code></p></details></th>
+<td data-v="90">90</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="79">79</td><td data-v="1">1</td></tr>
+<tr data-name="mkdocs"><td data-v="93"><strong>93</strong></td>
+<th scope="row" data-v="mkdocs"><details><summary><code>mkdocs</code> <small>1.6.1</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 182 ms for <code>mkdocs --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly mkdocs</code></p></details></th>
+<td data-v="90">90</td><td data-v="100">100</td><td data-v="97">97</td><td data-v="79">79</td><td data-v="1">1</td></tr>
+<tr data-name="pytest"><td data-v="93"><strong>93</strong></td>
+<th scope="row" data-v="pytest"><details><summary><code>pytest</code> <small>9.2.0</small></summary>
+<ul><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 4 lines are wider than 100 columns (widest 136)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 4</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 170 ms for <code>pytest --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly pytest</code></p></details></th>
+<td data-v="92">92</td><td data-v="98">98</td><td data-v="98">98</td><td data-v="79">79</td><td data-v="1">1</td></tr>
+<tr data-name="rustc"><td data-v="93"><strong>93</strong></td>
+<th scope="row" data-v="rustc"><details><summary><code>rustc</code> <small>1.96.0</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 1 line is wider than 100 columns (widest 411)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly rustc</code></p></details></th>
+<td data-v="82">82</td><td data-v="98">98</td><td data-v="98">98</td><td data-v="100">100</td><td data-v="2">2</td></tr>
+<tr data-name="bat"><td data-v="92"><strong>92</strong></td>
+<th scope="row" data-v="bat"><details><summary><code>bat</code> <small>0.27.0</small></summary>
+<ul><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="f"><b>Respects NO_COLOR</b> <span>Failed: NO_COLOR=1 bat --help still prints color</span></li><li class="f"><b>Plain text when TERM=dumb</b> <span>Failed: TERM=dumb bat --help still prints color</span></li><li class="w"><b>Never waits silently</b> <span>Warning: <code>bat</code> waits with a blank screen</span></li></ul>
+<p>Reproduce: <code>mannerly bat</code></p></details></th>
+<td data-v="98">98</td><td data-v="100">100</td><td data-v="71">71</td><td data-v="95">95</td><td data-v="2">2</td></tr>
+<tr data-name="clang"><td data-v="92"><strong>92</strong></td>
+<th scope="row" data-v="clang"><details><summary><code>clang</code> <small>21.0.0</small></summary>
+<ul><li class="w"><b>-h also shows help</b> <span>Warning: <code>clang -h</code> ended with exit 1</span></li><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 322 lines are wider than 100 columns (widest 740)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly clang</code></p></details></th>
+<td data-v="79">79</td><td data-v="98">98</td><td data-v="98">98</td><td data-v="100">100</td><td data-v="2">2</td></tr>
+<tr data-name="codex"><td data-v="92"><strong>92</strong></td>
+<th scope="row" data-v="codex"><details><summary><code>codex</code> <small>0.179.0</small></summary>
+<p>Not run without arguments, because that could deploy, install or start a session.</p><ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 1 line is wider than 100 columns (widest 381)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Typos in subcommands get a suggestion</b> <span>Warning: <code>codex mgirate-rollouts</code> doesn&#x27;t suggest <code>migrate-rollouts</code></span></li><li class="w"><b>Nothing on stderr for --help and --version</b> <span>Warning: --help and --version wrote to stderr: <code>WARNING: proceeding, even though we could not create PATH aliases: Ca…</code></span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly --no-bare codex</code></p></details></th>
+<td data-v="84">84</td><td data-v="95">95</td><td data-v="94">94</td><td data-v="100">100</td><td data-v="2">2</td></tr>
+<tr data-name="gcc"><td data-v="92"><strong>92</strong></td>
+<th scope="row" data-v="gcc"><details><summary><code>gcc</code> <small>21.0.0</small></summary>
+<ul><li class="w"><b>-h also shows help</b> <span>Warning: <code>gcc -h</code> ended with exit 1</span></li><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 322 lines are wider than 100 columns (widest 740)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly gcc</code></p></details></th>
+<td data-v="79">79</td><td data-v="98">98</td><td data-v="98">98</td><td data-v="100">100</td><td data-v="2">2</td></tr>
+<tr data-name="mypy"><td data-v="92"><strong>92</strong></td>
+<th scope="row" data-v="mypy"><details><summary><code>mypy</code> <small>2.5.0</small></summary>
+<ul><li class="f"><b>Quiet when the pipe closes early</b> <span>Failed: printed <code>Exception ignored while flushing sys.stdout:</code></span></li><li class="w"><b>Starts fast</b> <span>Warning: median 310 ms for <code>mypy --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly mypy</code></p></details></th>
+<td data-v="100">100</td><td data-v="100">100</td><td data-v="79">79</td><td data-v="79">79</td><td data-v="1">1</td></tr>
+<tr data-name="ncu"><td data-v="92"><strong>92</strong></td>
+<th scope="row" data-v="ncu"><details><summary><code>ncu</code> <small>23.1.1</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 337 ms for <code>ncu --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly ncu</code></p></details></th>
+<td data-v="89">89</td><td data-v="98">98</td><td data-v="100">100</td><td data-v="79">79</td><td data-v="1">1</td></tr>
+<tr data-name="sort"><td data-v="92"><strong>92</strong></td>
+<th scope="row" data-v="sort"><details><summary><code>sort</code> <small>macOS</small></summary>
+<p>This is the BSD version that ships with macOS. It has no <code>--help</code> or <code>--version</code> by design; the GNU version does.</p><ul><li class="w"><b>-h also shows help</b> <span>Warning: <code>sort -h</code> exits 0 but doesn&#x27;t print help</span></li><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 1 line is wider than 100 columns (widest 362)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Never waits silently</b> <span>Warning: <code>sort</code> waits with a blank screen</span></li></ul>
+<p>Reproduce: <code>mannerly sort</code></p></details></th>
+<td data-v="79">79</td><td data-v="100">100</td><td data-v="97">97</td><td data-v="95">95</td><td data-v="2">2</td></tr>
+<tr data-name="tar"><td data-v="92"><strong>92</strong></td>
+<th scope="row" data-v="tar"><details><summary><code>tar</code> <small>macOS</small></summary>
+<p>This is the BSD version that ships with macOS. It has no <code>--help</code> or <code>--version</code> by design; the GNU version does.</p><ul><li class="f"><b>Help starts with a usage line</b> <span>Failed: no line starting with <code>Usage:</code></span></li><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li></ul>
+<p>Reproduce: <code>mannerly tar</code></p></details></th>
+<td data-v="79">79</td><td data-v="98">98</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="2">2</td></tr>
+<tr data-name="biome"><td data-v="91"><strong>91</strong></td>
+<th scope="row" data-v="biome"><details><summary><code>biome</code> <small>2.6.11</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="f"><b>Quiet when the pipe closes early</b> <span>Failed: printed <code>Biome encountered an unexpected error</code></span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly biome</code></p></details></th>
+<td data-v="90">90</td><td data-v="98">98</td><td data-v="77">77</td><td data-v="100">100</td><td data-v="2">2</td></tr>
+<tr data-name="flake8"><td data-v="91"><strong>91</strong></td>
+<th scope="row" data-v="flake8"><details><summary><code>flake8</code> <small>7.5.0</small></summary>
+<ul><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="f"><b>Quiet when the pipe closes early</b> <span>Failed: printed <code>Exception ignored while flushing sys.stdout:</code></span></li><li class="w"><b>Starts fast</b> <span>Warning: median 213 ms for <code>flake8 --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly flake8</code></p></details></th>
+<td data-v="98">98</td><td data-v="100">100</td><td data-v="79">79</td><td data-v="79">79</td><td data-v="1">1</td></tr>
+<tr data-name="lightpanda"><td data-v="91"><strong>91</strong></td>
+<th scope="row" data-v="lightpanda"><details><summary><code>lightpanda</code> <small>1.1.0-nightly.12253</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="f"><b>--version prints a version number</b> <span>Failed: <code>lightpanda --version</code> ended with exit 1</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly lightpanda</code></p></details></th>
+<td data-v="75">75</td><td data-v="98">98</td><td data-v="97">97</td><td data-v="100">100</td><td data-v="2">2</td></tr>
+<tr data-name="pylint"><td data-v="91"><strong>91</strong></td>
+<th scope="row" data-v="pylint"><details><summary><code>pylint</code> <small>4.2.1</small></summary>
+<ul><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 32</span></li><li class="f"><b>Quiet when the pipe closes early</b> <span>Failed: printed <code>Exception ignored while flushing sys.stdout:</code></span></li><li class="w"><b>Starts fast</b> <span>Warning: median 245 ms for <code>pylint --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly pylint</code></p></details></th>
+<td data-v="98">98</td><td data-v="98">98</td><td data-v="79">79</td><td data-v="79">79</td><td data-v="1">1</td></tr>
+<tr data-name="black"><td data-v="90"><strong>90</strong></td>
+<th scope="row" data-v="black"><details><summary><code>black</code> <small>26.12.0</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 1 line is wider than 100 columns (widest 1285)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 259 ms for <code>black --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly black</code></p></details></th>
+<td data-v="82">82</td><td data-v="100">100</td><td data-v="97">97</td><td data-v="79">79</td><td data-v="2">2</td></tr>
+<tr data-name="turbo"><td data-v="90"><strong>90</strong></td>
+<th scope="row" data-v="turbo"><details><summary><code>turbo</code> <small>2.11.17</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 10 lines are wider than 100 columns (widest 138)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Typos in subcommands get a suggestion</b> <span>Warning: <code>turbo gte-mfe-port</code> doesn&#x27;t suggest <code>get-mfe-port</code></span></li><li class="f"><b>Plain text when TERM=dumb</b> <span>Failed: TERM=dumb turbo --help still prints color</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly turbo</code></p></details></th>
+<td data-v="84">84</td><td data-v="94">94</td><td data-v="90">90</td><td data-v="100">100</td><td data-v="3">3</td></tr>
+<tr data-name="javac"><td data-v="89"><strong>89</strong></td>
+<th scope="row" data-v="javac"><details><summary><code>javac</code> <small>17.0.18</small></summary>
+<ul><li class="w"><b>-h also shows help</b> <span>Warning: <code>javac -h</code> ended with exit 2</span></li><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 4 lines are wider than 100 columns (widest 132)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 193 ms for <code>javac --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly javac</code></p></details></th>
+<td data-v="79">79</td><td data-v="100">100</td><td data-v="97">97</td><td data-v="79">79</td><td data-v="2">2</td></tr>
+<tr data-name="mocha"><td data-v="89"><strong>89</strong></td>
+<th scope="row" data-v="mocha"><details><summary><code>mocha</code> <small>12.0.3</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help fits in 100 columns when piped</b> <span>Warning: 2 lines are wider than 100 columns (widest 110)</span></li><li class="w"><b>Errors say what went wrong</b> <span>Warning: message doesn&#x27;t name the flag: <code>Error: No test files found: &quot;test&quot;</code></span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Typos in subcommands get a suggestion</b> <span>Warning: <code>mocha iint</code> doesn&#x27;t suggest <code>init</code></span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 233 ms for <code>mocha --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly mocha</code></p></details></th>
+<td data-v="88">88</td><td data-v="88">88</td><td data-v="98">98</td><td data-v="79">79</td><td data-v="1">1</td></tr>
+<tr data-name="pip3"><td data-v="89"><strong>89</strong></td>
+<th scope="row" data-v="pip3"><details><summary><code>pip3</code> <small>26.2.1</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="f"><b>Quiet when the pipe closes early</b> <span>Failed: printed a Python traceback when the pipe closed</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 323 ms for <code>pip3 --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly pip3</code></p></details></th>
+<td data-v="90">90</td><td data-v="100">100</td><td data-v="77">77</td><td data-v="79">79</td><td data-v="2">2</td></tr>
+<tr data-name="swiftc"><td data-v="89"><strong>89</strong></td>
+<th scope="row" data-v="swiftc"><details><summary><code>swiftc</code> <small>6.3.2</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 64 lines are wider than 100 columns (widest 313)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Nothing on stderr for --help and --version</b> <span>Warning: --version wrote to stderr: <code>swift-driver version: 1.148.6</code></span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 267 ms for <code>swiftc --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly swiftc</code></p></details></th>
+<td data-v="82">82</td><td data-v="98">98</td><td data-v="91">91</td><td data-v="79">79</td><td data-v="2">2</td></tr>
+<tr data-name="eslint"><td data-v="88"><strong>88</strong></td>
+<th scope="row" data-v="eslint"><details><summary><code>eslint</code> <small>10.17.0</small></summary>
+<ul><li class="f"><b>Help starts with a usage line</b> <span>Failed: no line starting with <code>Usage:</code></span></li><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 8 lines are wider than 100 columns (widest 180)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 228 ms for <code>eslint --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly eslint</code></p></details></th>
+<td data-v="73">73</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="79">79</td><td data-v="3">3</td></tr>
+<tr data-name="sqlite3"><td data-v="88"><strong>88</strong></td>
+<th scope="row" data-v="sqlite3"><details><summary><code>sqlite3</code> <small>3.50.6</small></summary>
+<ul><li class="f"><b>Help goes to stdout</b> <span>Failed: all of it went to stderr; <code>sqlite3 --help | less</code> shows nothing</span></li><li class="w"><b>-h also shows help</b> <span>Warning: <code>sqlite3 -h</code> ended with exit 1</span></li><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Nothing on stderr for --help and --version</b> <span>Warning: --help wrote to stderr: <code>Usage: sqlite3 [OPTIONS] [FILENAME [SQL...]]</code></span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly sqlite3</code></p></details></th>
+<td data-v="69">69</td><td data-v="98">98</td><td data-v="91">91</td><td data-v="100">100</td><td data-v="2">2</td></tr>
+<tr data-name="vercel"><td data-v="88"><strong>88</strong></td>
+<th scope="row" data-v="vercel"><details><summary><code>vercel</code> <small>65.2.0</small></summary>
+<p>Not run without arguments, because that could deploy, install or start a session.</p><ul><li class="w"><b>Help fits in 100 columns when piped</b> <span>Warning: 1 line is wider than 100 columns (widest 106)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="f"><b>Respects NO_COLOR</b> <span>Failed: NO_COLOR=1 vercel --help still prints color</span></li><li class="w"><b>Nothing on stderr for --help and --version</b> <span>Warning: --help and --version wrote to stderr: <code>Vercel CLI 65.2.0</code></span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 267 ms for <code>vercel --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly --no-bare vercel</code></p></details></th>
+<td data-v="95">95</td><td data-v="100">100</td><td data-v="73">73</td><td data-v="67">67</td><td data-v="1">1</td></tr>
+<tr data-name="yt-dlp"><td data-v="88"><strong>88</strong></td>
+<th scope="row" data-v="yt-dlp"><details><summary><code>yt-dlp</code> <small>2026.12.12</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Quiet when the pipe closes early</b> <span>Failed: printed <code>Exception ignored while flushing sys.stdout:</code></span></li><li class="w"><b>Starts fast</b> <span>Warning: median 274 ms for <code>yt-dlp --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly yt-dlp</code></p></details></th>
+<td data-v="90">90</td><td data-v="100">100</td><td data-v="71">71</td><td data-v="79">79</td><td data-v="2">2</td></tr>
+<tr data-name="lazygit"><td data-v="87"><strong>87</strong></td>
+<th scope="row" data-v="lazygit"><details><summary><code>lazygit</code> <small>0.68.0</small></summary>
+<ul><li class="f"><b>Help goes to stdout</b> <span>Failed: all of it went to stderr; <code>lazygit --help | less</code> shows nothing</span></li><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 14 lines are wider than 100 columns (widest 271)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Errors are short</b> <span>Warning: printed 29 lines for one bad flag</span></li><li class="w"><b>Nothing on stderr for --help and --version</b> <span>Warning: --help wrote to stderr: <code>lazygit</code></span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly lazygit</code></p></details></th>
+<td data-v="66">66</td><td data-v="97">97</td><td data-v="91">91</td><td data-v="100">100</td><td data-v="3">3</td></tr>
+<tr data-name="netlify"><td data-v="87"><strong>87</strong></td>
+<th scope="row" data-v="netlify"><details><summary><code>netlify</code> <small>27.33.0</small></summary>
+<p>Not run without arguments, because that could deploy, install or start a session.</p><ul><li class="w"><b>Errors are short</b> <span>Warning: printed 48 lines for one bad flag</span></li><li class="f"><b>Respects NO_COLOR</b> <span>Failed: NO_COLOR=1 netlify --help still prints color</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="f"><b>Starts fast</b> <span>Failed: median 856 ms for <code>netlify --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly --no-bare netlify</code></p></details></th>
+<td data-v="100">100</td><td data-v="97">97</td><td data-v="77">77</td><td data-v="33">33</td><td data-v="2">2</td></tr>
+<tr data-name="supabase"><td data-v="87"><strong>87</strong></td>
+<th scope="row" data-v="supabase"><details><summary><code>supabase</code> <small>3.2.0</small></summary>
+<p>Not run without arguments, because that could deploy, install or start a session.</p><ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 13 lines are wider than 100 columns (widest 344)</span></li><li class="w"><b>Errors are short</b> <span>Warning: printed 64 lines for one bad flag</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Nothing on stderr for --help and --version</b> <span>Warning: --help and --version wrote to stderr: <code>A new version of Supabase CLI is available: v3.7.0 (currently install…</code></span></li><li class="f"><b>Starts fast</b> <span>Failed: median 533 ms for <code>supabase --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly --no-bare supabase</code></p></details></th>
+<td data-v="85">85</td><td data-v="95">95</td><td data-v="96">96</td><td data-v="33">33</td><td data-v="3">3</td></tr>
+<tr data-name="webpack"><td data-v="87"><strong>87</strong></td>
+<th scope="row" data-v="webpack"><details><summary><code>webpack</code> <small></small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 14 lines are wider than 100 columns (widest 198)</span></li><li class="f"><b>Subcommands have their own --help</b> <span>Failed: <code>webpack complete --help</code> ended with exit 2</span></li><li class="w"><b>--version prints a version number</b> <span>Warning: no version number in <code>─────────────────────────────────────────────────────────────────────…</code></span></li><li class="w"><b>Starts fast</b> <span>Warning: median 233 ms for <code>webpack --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly webpack</code></p></details></th>
+<td data-v="69">69</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="79">79</td><td data-v="3">3</td></tr>
+<tr data-name="grep"><td data-v="86"><strong>86</strong></td>
+<th scope="row" data-v="grep"><details><summary><code>grep</code> <small>macOS</small></summary>
+<p>This is the BSD version that ships with macOS. It has no <code>--help</code> or <code>--version</code> by design; the GNU version does.</p><ul><li class="f"><b>--help prints help and exits 0</b> <span>Failed: <code>grep --help</code> ended with exit 2: <code>usage: grep [-abcdDEFGHhIiJLlMmnOopqRSsUVvwXxZz] [-A num] [-B num] [-…</code></span></li><li class="w"><b>-h also shows help</b> <span>Warning: <code>grep -h</code> ended with exit 2</span></li></ul>
+<p>Reproduce: <code>mannerly grep</code></p></details></th>
+<td data-v="35">35</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="1">1</td></tr>
+<tr data-name="isort"><td data-v="86"><strong>86</strong></td>
+<th scope="row" data-v="isort"><details><summary><code>isort</code> <small>9.0.2</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 2 lines are wider than 100 columns (widest 285)</span></li><li class="w"><b>Errors are short</b> <span>Warning: printed 36 lines for one bad flag</span></li><li class="f"><b>Quiet when the pipe closes early</b> <span>Failed: printed <code>Exception ignored while flushing sys.stdout:</code></span></li><li class="w"><b>Starts fast</b> <span>Warning: median 167 ms for <code>isort --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly isort</code></p></details></th>
+<td data-v="84">84</td><td data-v="97">97</td><td data-v="79">79</td><td data-v="79">79</td><td data-v="3">3</td></tr>
+<tr data-name="pipx"><td data-v="86"><strong>86</strong></td>
+<th scope="row" data-v="pipx"><details><summary><code>pipx</code> <small>1.22.0</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 5 lines are wider than 100 columns (widest 270)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Plain text when TERM=dumb</b> <span>Warning: TERM=dumb pipx --help still prints escape codes</span></li><li class="f"><b>Quiet when the pipe closes early</b> <span>Failed: printed <code>Exception ignored while flushing sys.stdout:</code></span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 265 ms for <code>pipx --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly pipx</code></p></details></th>
+<td data-v="84">84</td><td data-v="100">100</td><td data-v="73">73</td><td data-v="79">79</td><td data-v="3">3</td></tr>
+<tr data-name="pre-commit"><td data-v="86"><strong>86</strong></td>
+<th scope="row" data-v="pre-commit"><details><summary><code>pre-commit</code> <small>4.7.0</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 2 lines are wider than 100 columns (widest 190)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="f"><b>Quiet when the pipe closes early</b> <span>Failed: printed <code>Exception ignored while flushing sys.stdout:</code></span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 249 ms for <code>pre-commit --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly pre-commit</code></p></details></th>
+<td data-v="82">82</td><td data-v="100">100</td><td data-v="77">77</td><td data-v="79">79</td><td data-v="3">3</td></tr>
+<tr data-name="deno"><td data-v="85"><strong>85</strong></td>
+<th scope="row" data-v="deno"><details><summary><code>deno</code> <small>2.9.9</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 26 lines are wider than 100 columns (widest 220)</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="f"><b>No escape codes when piped</b> <span>Failed: <code>deno --mannerly-unknown-flag</code> has escape codes in a pipe</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 331 ms for <code>deno --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly deno</code></p></details></th>
+<td data-v="85">85</td><td data-v="98">98</td><td data-v="65">65</td><td data-v="84">84</td><td data-v="3">3</td></tr>
+<tr data-name="ninja"><td data-v="85"><strong>85</strong></td>
+<th scope="row" data-v="ninja"><details><summary><code>ninja</code> <small>1.13.2</small></summary>
+<ul><li class="f"><b>--help prints help and exits 0</b> <span>Failed: <code>ninja --help</code> ended with exit 1: <code>usage: ninja [options] [targets...]</code></span></li><li class="w"><b>-h also shows help</b> <span>Warning: <code>ninja -h</code> ended with exit 1</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li></ul>
+<p>Reproduce: <code>mannerly ninja</code></p></details></th>
+<td data-v="35">35</td><td data-v="98">98</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="1">1</td></tr>
+<tr data-name="poetry"><td data-v="85"><strong>85</strong></td>
+<th scope="row" data-v="poetry"><details><summary><code>poetry</code> <small>2.5.3</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 5 lines are wider than 100 columns (widest 303)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="f"><b>Plain text when TERM=dumb</b> <span>Failed: TERM=dumb poetry --help still prints color</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="f"><b>Starts fast</b> <span>Failed: median 696 ms for <code>poetry --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly poetry</code></p></details></th>
+<td data-v="82">82</td><td data-v="98">98</td><td data-v="90">90</td><td data-v="57">57</td><td data-v="4">4</td></tr>
+<tr data-name="nodemon"><td data-v="84"><strong>84</strong></td>
+<th scope="row" data-v="nodemon"><details><summary><code>nodemon</code> <small>3.1.14</small></summary>
+<ul><li class="f"><b>Unknown flags fail with a non-zero exit</b> <span>Failed: <code>nodemon --mannerly-unknown-flag</code> exited 0</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 207 ms for <code>nodemon --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly nodemon</code></p></details></th>
+<td data-v="100">100</td><td data-v="44">44</td><td data-v="97">97</td><td data-v="79">79</td><td data-v="1">1</td></tr>
+<tr data-name="pnpm"><td data-v="84"><strong>84</strong></td>
+<th scope="row" data-v="pnpm"><details><summary><code>pnpm</code> <small>11.5.2</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="f"><b>Respects NO_COLOR</b> <span>Failed: NO_COLOR=1 pnpm --mannerly-unknown-flag still prints color</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="f"><b>Starts fast</b> <span>Failed: median 616 ms for <code>pnpm --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly pnpm</code></p></details></th>
+<td data-v="89">89</td><td data-v="98">98</td><td data-v="77">77</td><td data-v="57">57</td><td data-v="3">3</td></tr>
+<tr data-name="jest"><td data-v="83"><strong>83</strong></td>
+<th scope="row" data-v="jest"><details><summary><code>jest</code> <small>30.5.2</small></summary>
+<ul><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="f"><b>No stack traces or crashes</b> <span>Failed: <code>jest</code> printed a JavaScript stack trace</span></li><li class="f"><b>Respects NO_COLOR</b> <span>Failed: NO_COLOR=1 jest --mannerly-unknown-flag still prints color</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 164 ms for <code>jest --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly jest</code></p></details></th>
+<td data-v="100">100</td><td data-v="72">72</td><td data-v="79">79</td><td data-v="79">79</td><td data-v="2">2</td></tr>
+<tr data-name="stylelint"><td data-v="83"><strong>83</strong></td>
+<th scope="row" data-v="stylelint"><details><summary><code>stylelint</code> <small>18.2.0</small></summary>
+<ul><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 64</span></li><li class="f"><b>No stack traces or crashes</b> <span>Failed: <code>stylelint</code> printed a JavaScript stack trace</span></li><li class="f"><b>Quiet when the pipe closes early</b> <span>Failed: printed a Node.js stack trace when the pipe closed</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 227 ms for <code>stylelint --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly stylelint</code></p></details></th>
+<td data-v="98">98</td><td data-v="72">72</td><td data-v="79">79</td><td data-v="79">79</td><td data-v="2">2</td></tr>
+<tr data-name="awk"><td data-v="82"><strong>82</strong></td>
+<th scope="row" data-v="awk"><details><summary><code>awk</code> <small>macOS</small></summary>
+<p>This is the BSD version that ships with macOS. It has no <code>--help</code> or <code>--version</code> by design; the GNU version does.</p><ul><li class="f"><b>--help prints help and exits 0</b> <span>Failed: <code>awk --help</code> ended with exit 2: <code>awk: unknown option --help ignored</code></span></li><li class="w"><b>-h also shows help</b> <span>Warning: <code>awk -h</code> ended with exit 2</span></li><li class="w"><b>--version prints a version number</b> <span>Warning: no version number in <code>awk version 20200816</code></span></li></ul>
+<p>Reproduce: <code>mannerly awk</code></p></details></th>
+<td data-v="21">21</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="1">1</td></tr>
+<tr data-name="ffmpeg"><td data-v="82"><strong>82</strong></td>
+<th scope="row" data-v="ffmpeg"><details><summary><code>ffmpeg</code> <small>8.1.2</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 5 lines are wider than 100 columns (widest 383)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="f"><b>--version prints a version number</b> <span>Failed: <code>ffmpeg --version</code> ended with exit 8</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 8</span></li><li class="f"><b>Respects NO_COLOR</b> <span>Failed: NO_COLOR=1 ffmpeg --mannerly-unknown-flag still prints color</span></li><li class="w"><b>Nothing on stderr for --help and --version</b> <span>Warning: --help wrote to stderr: <code>ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers</code></span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly ffmpeg</code></p></details></th>
+<td data-v="66">66</td><td data-v="98">98</td><td data-v="72">72</td><td data-v="100">100</td><td data-v="4">4</td></tr>
+<tr data-name="http"><td data-v="81"><strong>81</strong></td>
+<th scope="row" data-v="http"><details><summary><code>http</code> <small>3.2.4</small></summary>
+<ul><li class="w"><b>-h also shows help</b> <span>Warning: <code>http -h</code> ended with exit 1</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 4 lines are wider than 100 columns (widest 450)</span></li><li class="w"><b>Errors say what went wrong</b> <span>Warning: message doesn&#x27;t name the flag: <code>usage:</code></span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="f"><b>Respects NO_COLOR</b> <span>Failed: NO_COLOR=1 http --mannerly-unknown-flag still prints color</span></li><li class="f"><b>Quiet when the pipe closes early</b> <span>Failed: printed <code>Exception ignored while flushing sys.stdout:</code></span></li><li class="w"><b>Starts fast</b> <span>Warning: median 363 ms for <code>http --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly http</code></p></details></th>
+<td data-v="90">90</td><td data-v="92">92</td><td data-v="58">58</td><td data-v="79">79</td><td data-v="3">3</td></tr>
+<tr data-name="tsc"><td data-v="81"><strong>81</strong></td>
+<th scope="row" data-v="tsc"><details><summary><code>tsc</code> <small>5.9.3</small></summary>
+<ul><li class="f"><b>Help starts with a usage line</b> <span>Failed: no line starting with <code>Usage:</code></span></li><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 7 lines are wider than 100 columns (widest 1460)</span></li><li class="f"><b>Errors go to stderr</b> <span>Failed: the error went to stdout</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="f"><b>Plain text when TERM=dumb</b> <span>Failed: TERM=dumb tsc --help still prints color</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 157 ms for <code>tsc --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly tsc</code></p></details></th>
+<td data-v="74">74</td><td data-v="82">82</td><td data-v="90">90</td><td data-v="79">79</td><td data-v="5">5</td></tr>
+<tr data-name="vite"><td data-v="81"><strong>81</strong></td>
+<th scope="row" data-v="vite"><details><summary><code>vite</code> <small>8.4.5</small></summary>
+<ul><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 3 lines are wider than 100 columns (widest 148)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Errors say what went wrong</b> <span>Warning: message doesn&#x27;t name the flag: <code>…</code></span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="f"><b>Typos in subcommands get a suggestion</b> <span>Failed: <code>vite otpimize</code> was still running when stopped</span></li><li class="f"><b>No stack traces or crashes</b> <span>Failed: <code>vite --mannerly-unknown-flag</code> printed a Node.js stack trace</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 242 ms for <code>vite --version</code></span></li><li class="w"><b>Doesn&#x27;t hang without a terminal</b> <span>Warning: <code>vite</code> kept running with no terminal (fine for servers; otherwise exit or print help)</span></li></ul>
+<p>Reproduce: <code>mannerly vite</code></p></details></th>
+<td data-v="93">93</td><td data-v="59">59</td><td data-v="98">98</td><td data-v="76">76</td><td data-v="3">3</td></tr>
+<tr data-name="bun"><td data-v="80"><strong>80</strong></td>
+<th scope="row" data-v="bun"><details><summary><code>bun</code> <small>1.5.0</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 45 lines are wider than 100 columns (widest 186)</span></li><li class="f"><b>Unknown flags fail with a non-zero exit</b> <span>Failed: <code>bun --mannerly-unknown-flag</code> exited 0</span></li><li class="w"><b>Typos in subcommands get a suggestion</b> <span>Warning: <code>bun otudated</code> doesn&#x27;t suggest <code>outdated</code></span></li><li class="f"><b>Plain text when TERM=dumb</b> <span>Failed: TERM=dumb bun --help still prints color</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li></ul>
+<p>Reproduce: <code>mannerly bun</code></p></details></th>
+<td data-v="85">85</td><td data-v="45">45</td><td data-v="90">90</td><td data-v="100">100</td><td data-v="4">4</td></tr>
+<tr data-name="vitest"><td data-v="80"><strong>80</strong></td>
+<th scope="row" data-v="vitest"><details><summary><code>vitest</code> <small>5.1.2</small></summary>
+<ul><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 58 lines are wider than 100 columns (widest 442)</span></li><li class="w"><b>Errors say what went wrong</b> <span>Warning: message doesn&#x27;t name the flag: <code>…</code></span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Typos in subcommands get a suggestion</b> <span>Warning: <code>vitest cmoplete</code> doesn&#x27;t suggest <code>complete</code></span></li><li class="f"><b>No stack traces or crashes</b> <span>Failed: <code>vitest --mannerly-unknown-flag</code> printed a Node.js stack trace</span></li><li class="f"><b>No escape codes when piped</b> <span>Failed: <code>vitest</code> has escape codes in a pipe</span></li></ul>
+<p>Reproduce: <code>mannerly vitest</code></p></details></th>
+<td data-v="94">94</td><td data-v="64">64</td><td data-v="67">67</td><td data-v="100">100</td><td data-v="3">3</td></tr>
+<tr data-name="npx"><td data-v="78"><strong>78</strong></td>
+<th scope="row" data-v="npx"><details><summary><code>npx</code> <small>10.9.8</small></summary>
+<p>Not run without arguments, because that could deploy, install or start a session.</p><ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="f"><b>Unknown flags fail with a non-zero exit</b> <span>Failed: <code>npx --mannerly-unknown-flag</code> exited 0</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 228 ms for <code>npx --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly --no-bare npx</code></p></details></th>
+<td data-v="89">89</td><td data-v="44">44</td><td data-v="97">97</td><td data-v="67">67</td><td data-v="2">2</td></tr>
+<tr data-name="bundle"><td data-v="77"><strong>77</strong></td>
+<th scope="row" data-v="bundle"><details><summary><code>bundle</code> <small>1.17.2</small></summary>
+<p>Not run without arguments, because that could deploy, install or start a session.</p><ul><li class="f"><b>Help starts with a usage line</b> <span>Failed: no line starting with <code>Usage:</code></span></li><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help fits in 100 columns when piped</b> <span>Warning: 1 line is wider than 100 columns (widest 101)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="f"><b>Errors go to stderr</b> <span>Failed: the error went to stdout</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 15</span></li><li class="w"><b>Typos in subcommands get a suggestion</b> <span>Warning: <code>bundle pirstine</code> doesn&#x27;t suggest <code>pristine</code></span></li><li class="f"><b>Respects NO_COLOR</b> <span>Failed: NO_COLOR=1 bundle --mannerly-unknown-flag still prints color</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 316 ms for <code>bundle --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly --no-bare bundle</code></p></details></th>
+<td data-v="78">78</td><td data-v="79">79</td><td data-v="77">77</td><td data-v="67">67</td><td data-v="4">4</td></tr>
+<tr data-name="lua"><td data-v="77"><strong>77</strong></td>
+<th scope="row" data-v="lua"><details><summary><code>lua</code> <small>5.5.1</small></summary>
+<ul><li class="f"><b>--help prints help and exits 0</b> <span>Failed: <code>lua --help</code> ended with exit 1: <code>lua: unrecognized option &#x27;--help&#x27;</code></span></li><li class="w"><b>-h also shows help</b> <span>Warning: <code>lua -h</code> ended with exit 1</span></li><li class="f"><b>--version prints a version number</b> <span>Failed: <code>lua --version</code> ended with exit 1</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li></ul>
+<p>Reproduce: <code>mannerly lua</code></p></details></th>
+<td data-v="6">6</td><td data-v="98">98</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="2">2</td></tr>
+<tr data-name="tox"><td data-v="77"><strong>77</strong></td>
+<th scope="row" data-v="tox"><details><summary><code>tox</code> <small>4.71.1</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 20 lines are wider than 100 columns (widest 229)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="f"><b>Errors go to stderr</b> <span>Failed: the error went to stdout</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 254</span></li><li class="w"><b>Typos in subcommands get a suggestion</b> <span>Warning: <code>tox rnu-parallel</code> doesn&#x27;t suggest <code>run-parallel</code></span></li><li class="f"><b>Quiet when the pipe closes early</b> <span>Failed: printed a Python traceback when the pipe closed</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="f"><b>Starts fast</b> <span>Failed: median 543 ms for <code>tox --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly tox</code></p></details></th>
+<td data-v="84">84</td><td data-v="79">79</td><td data-v="77">77</td><td data-v="57">57</td><td data-v="5">5</td></tr>
+<tr data-name="tsx"><td data-v="77"><strong>77</strong></td>
+<th scope="row" data-v="tsx"><details><summary><code>tsx</code> <small>4.23.16</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 9</span></li><li class="w"><b>Typos in subcommands get a suggestion</b> <span>Warning: <code>tsx wtach</code> doesn&#x27;t suggest <code>watch</code></span></li><li class="f"><b>No stack traces or crashes</b> <span>Failed: <code>tsx wtach</code> printed a Node.js stack trace</span></li><li class="f"><b>No escape codes when piped</b> <span>Failed: <code>tsx --help</code> has escape codes in a pipe</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 179 ms for <code>tsx --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly tsx</code></p></details></th>
+<td data-v="91">91</td><td data-v="70">70</td><td data-v="55">55</td><td data-v="84">84</td><td data-v="3">3</td></tr>
+<tr data-name="ls"><td data-v="76"><strong>76</strong></td>
+<th scope="row" data-v="ls"><details><summary><code>ls</code> <small>macOS</small></summary>
+<p>This is the BSD version that ships with macOS. It has no <code>--help</code> or <code>--version</code> by design; the GNU version does.</p><ul><li class="f"><b>--help prints help and exits 0</b> <span>Failed: <code>ls --help</code> ended with exit 1: <code>ls: unrecognized option </code>--help&#x27;`</span></li><li class="w"><b>-h also shows help</b> <span>Warning: <code>ls -h</code> exits 0 but doesn&#x27;t print help</span></li><li class="f"><b>--version prints a version number</b> <span>Failed: <code>ls --version</code> ended with exit 1</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li></ul>
+<p>Reproduce: <code>mannerly ls</code></p></details></th>
+<td data-v="6">6</td><td data-v="98">98</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="2">2</td></tr>
+<tr data-name="swift"><td data-v="76"><strong>76</strong></td>
+<th scope="row" data-v="swift"><details><summary><code>swift</code> <small>6.3.2</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 39 lines are wider than 100 columns (widest 313)</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Typos in subcommands get a suggestion</b> <span>Warning: <code>swift pcakage</code> doesn&#x27;t suggest <code>package</code></span></li><li class="f"><b>No escape codes when piped</b> <span>Failed: <code>swift --help</code> has escape codes in a pipe</span></li><li class="f"><b>Respects NO_COLOR</b> <span>Failed: NO_COLOR=1 swift --help still prints color</span></li><li class="w"><b>Nothing on stderr for --help and --version</b> <span>Warning: --version wrote to stderr: <code>swift-driver version: 1.148.6</code></span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 257 ms for <code>swift --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly swift</code></p></details></th>
+<td data-v="84">84</td><td data-v="94">94</td><td data-v="40">40</td><td data-v="79">79</td><td data-v="4">4</td></tr>
+<tr data-name="xargs"><td data-v="76"><strong>76</strong></td>
+<th scope="row" data-v="xargs"><details><summary><code>xargs</code> <small>macOS</small></summary>
+<p>This is the BSD version that ships with macOS. It has no <code>--help</code> or <code>--version</code> by design; the GNU version does.</p><ul><li class="f"><b>--help prints help and exits 0</b> <span>Failed: <code>xargs --help</code> ended with exit 1: <code>xargs: unrecognized option </code>--help&#x27;`</span></li><li class="w"><b>-h also shows help</b> <span>Warning: <code>xargs -h</code> ended with exit 1</span></li><li class="f"><b>--version prints a version number</b> <span>Failed: <code>xargs --version</code> ended with exit 1</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Never waits silently</b> <span>Warning: <code>xargs</code> waits with a blank screen</span></li></ul>
+<p>Reproduce: <code>mannerly xargs</code></p></details></th>
+<td data-v="6">6</td><td data-v="98">98</td><td data-v="100">100</td><td data-v="92">92</td><td data-v="2">2</td></tr>
+<tr data-name="npm"><td data-v="74"><strong>74</strong></td>
+<th scope="row" data-v="npm"><details><summary><code>npm</code> <small>10.9.8</small></summary>
+<ul><li class="f"><b>--help prints help and exits 0</b> <span>Failed: <code>npm --help</code> ended with exit 1: <code>npm &lt;command&gt;</code></span></li><li class="w"><b>-h also shows help</b> <span>Warning: <code>npm -h</code> ended with exit 1</span></li><li class="f"><b>Errors go to stderr</b> <span>Failed: the error went to stdout</span></li><li class="w"><b>Errors say what went wrong</b> <span>Warning: message doesn&#x27;t name the flag: <code>npm &lt;command&gt;</code></span></li><li class="w"><b>Errors are short</b> <span>Warning: printed 27 lines for one bad flag</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 228 ms for <code>npm --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly npm</code></p></details></th>
+<td data-v="45">45</td><td data-v="74">74</td><td data-v="100">100</td><td data-v="79">79</td><td data-v="2">2</td></tr>
+<tr data-name="cat"><td data-v="73"><strong>73</strong></td>
+<th scope="row" data-v="cat"><details><summary><code>cat</code> <small>macOS</small></summary>
+<p>This is the BSD version that ships with macOS. It has no <code>--help</code> or <code>--version</code> by design; the GNU version does.</p><ul><li class="f"><b>--help prints help and exits 0</b> <span>Failed: <code>cat --help</code> ended with exit 1: <code>cat: illegal option -- -</code></span></li><li class="w"><b>-h also shows help</b> <span>Warning: <code>cat -h</code> ended with exit 1</span></li><li class="f"><b>--version prints a version number</b> <span>Failed: <code>cat --version</code> ended with exit 1</span></li><li class="w"><b>Errors say what went wrong</b> <span>Warning: message doesn&#x27;t name the flag: <code>cat: illegal option -- -</code></span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Never waits silently</b> <span>Warning: <code>cat</code> waits with a blank screen</span></li></ul>
+<p>Reproduce: <code>mannerly cat</code></p></details></th>
+<td data-v="6">6</td><td data-v="92">92</td><td data-v="100">100</td><td data-v="92">92</td><td data-v="2">2</td></tr>
+<tr data-name="find"><td data-v="73"><strong>73</strong></td>
+<th scope="row" data-v="find"><details><summary><code>find</code> <small>macOS</small></summary>
+<p>This is the BSD version that ships with macOS. It has no <code>--help</code> or <code>--version</code> by design; the GNU version does.</p><ul><li class="f"><b>--help prints help and exits 0</b> <span>Failed: <code>find --help</code> ended with exit 1: <code>find: illegal option -- -</code></span></li><li class="w"><b>-h also shows help</b> <span>Warning: <code>find -h</code> ended with exit 1</span></li><li class="f"><b>--version prints a version number</b> <span>Failed: <code>find --version</code> ended with exit 1</span></li><li class="w"><b>Errors say what went wrong</b> <span>Warning: message doesn&#x27;t name the flag: <code>find: illegal option -- -</code></span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li></ul>
+<p>Reproduce: <code>mannerly find</code></p></details></th>
+<td data-v="6">6</td><td data-v="92">92</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="2">2</td></tr>
+<tr data-name="sass"><td data-v="73"><strong>73</strong></td>
+<th scope="row" data-v="sass"><details><summary><code>sass</code> <small>1.109.0</small></summary>
+<ul><li class="f"><b>--help prints help and exits 0</b> <span>Failed: <code>sass --help</code> ended with exit 64: <code>Compile Sass to CSS.</code></span></li><li class="w"><b>-h also shows help</b> <span>Warning: <code>sass -h</code> ended with exit 64</span></li><li class="f"><b>Errors go to stderr</b> <span>Failed: the error went to stdout</span></li><li class="w"><b>Errors are short</b> <span>Warning: printed 47 lines for one bad flag</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 64</span></li><li class="w"><b>Plain text when TERM=dumb</b> <span>Warning: TERM=dumb sass --help still prints escape codes</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 400 ms for <code>sass --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly sass</code></p></details></th>
+<td data-v="35">35</td><td data-v="78">78</td><td data-v="94">94</td><td data-v="79">79</td><td data-v="2">2</td></tr>
+<tr data-name="sed"><td data-v="73"><strong>73</strong></td>
+<th scope="row" data-v="sed"><details><summary><code>sed</code> <small>macOS</small></summary>
+<p>This is the BSD version that ships with macOS. It has no <code>--help</code> or <code>--version</code> by design; the GNU version does.</p><ul><li class="f"><b>--help prints help and exits 0</b> <span>Failed: <code>sed --help</code> ended with exit 1: <code>sed: illegal option -- -</code></span></li><li class="w"><b>-h also shows help</b> <span>Warning: <code>sed -h</code> ended with exit 1</span></li><li class="f"><b>--version prints a version number</b> <span>Failed: <code>sed --version</code> ended with exit 1</span></li><li class="w"><b>Errors say what went wrong</b> <span>Warning: message doesn&#x27;t name the flag: <code>sed: illegal option -- -</code></span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="w"><b>Never waits silently</b> <span>Warning: <code>sed</code> waits with a blank screen</span></li></ul>
+<p>Reproduce: <code>mannerly sed</code></p></details></th>
+<td data-v="6">6</td><td data-v="92">92</td><td data-v="100">100</td><td data-v="92">92</td><td data-v="2">2</td></tr>
+<tr data-name="ssh"><td data-v="73"><strong>73</strong></td>
+<th scope="row" data-v="ssh"><details><summary><code>ssh</code> <small>10.2p1</small></summary>
+<ul><li class="f"><b>--help prints help and exits 0</b> <span>Failed: <code>ssh --help</code> ended with exit 255: <code>ssh: illegal option -- -</code></span></li><li class="w"><b>-h also shows help</b> <span>Warning: <code>ssh -h</code> ended with exit 255</span></li><li class="f"><b>--version prints a version number</b> <span>Failed: <code>ssh --version</code> ended with exit 255</span></li><li class="w"><b>Errors say what went wrong</b> <span>Warning: message doesn&#x27;t name the flag: <code>ssh: illegal option -- -</code></span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 255</span></li></ul>
+<p>Reproduce: <code>mannerly ssh</code></p></details></th>
+<td data-v="6">6</td><td data-v="92">92</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="2">2</td></tr>
+<tr data-name="xcodebuild"><td data-v="72"><strong>72</strong></td>
+<th scope="row" data-v="xcodebuild"><details><summary><code>xcodebuild</code> <small>26.5</small></summary>
+<p>Not run without arguments, because that could deploy, install or start a session.</p><ul><li class="f"><b>Help goes to stdout</b> <span>Failed: all of it went to stderr; <code>xcodebuild --help | less</code> shows nothing</span></li><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 120 lines are wider than 100 columns (widest 560)</span></li><li class="f"><b>--version prints a version number</b> <span>Failed: <code>xcodebuild --version</code> ended with exit 64</span></li><li class="w"><b>Errors are short</b> <span>Warning: printed 138 lines for one bad flag</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 64</span></li><li class="w"><b>Nothing on stderr for --help and --version</b> <span>Warning: --help wrote to stderr: <code>Usage: xcodebuild [-project &lt;projectname&gt;] [[-target &lt;targetname&gt;]...…</code></span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="f"><b>Starts fast</b> <span>Failed: median 1152 ms for <code>xcodebuild --help</code></span></li></ul>
+<p>Reproduce: <code>mannerly --no-bare xcodebuild</code></p></details></th>
+<td data-v="52">52</td><td data-v="95">95</td><td data-v="91">91</td><td data-v="33">33</td><td data-v="5">5</td></tr>
+<tr data-name="go"><td data-v="71"><strong>71</strong></td>
+<th scope="row" data-v="go"><details><summary><code>go</code> <small>1.27.5</small></summary>
+<ul><li class="f"><b>--help prints help and exits 0</b> <span>Failed: <code>go --help</code> ended with exit 2: <code>Go is a tool for managing Go source code.</code></span></li><li class="w"><b>-h also shows help</b> <span>Warning: <code>go -h</code> ended with exit 2</span></li><li class="f"><b>Subcommands have their own --help</b> <span>Failed: <code>go bug --help</code> ended with exit 2</span></li><li class="f"><b>--version prints a version number</b> <span>Failed: <code>go --version</code> ended with exit 2</span></li><li class="w"><b>Errors are short</b> <span>Warning: printed 46 lines for one bad flag</span></li><li class="w"><b>Typos in subcommands get a suggestion</b> <span>Warning: <code>go biuldconstraint</code> doesn&#x27;t suggest <code>buildconstraint</code></span></li></ul>
+<p>Reproduce: <code>mannerly go</code></p></details></th>
+<td data-v="5">5</td><td data-v="92">92</td><td data-v="100">100</td><td data-v="100">100</td><td data-v="3">3</td></tr>
+<tr data-name="wrangler"><td data-v="71"><strong>71</strong></td>
+<th scope="row" data-v="wrangler"><details><summary><code>wrangler</code> <small>4.176.2</small></summary>
+<p>Not run without arguments, because that could deploy, install or start a session.</p><ul><li class="f"><b>Help starts with a usage line</b> <span>Failed: no line starting with <code>Usage:</code></span></li><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 6 lines are wider than 100 columns (widest 163)</span></li><li class="w"><b>Errors are short</b> <span>Warning: printed 58 lines for one bad flag</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="f"><b>No escape codes when piped</b> <span>Failed: <code>wrangler --mannerly-unknown-flag</code> has escape codes in a pipe</span></li><li class="f"><b>Respects NO_COLOR</b> <span>Failed: NO_COLOR=1 wrangler --help still prints color</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="f"><b>Starts fast</b> <span>Failed: median 1547 ms for <code>wrangler --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly --no-bare wrangler</code></p></details></th>
+<td data-v="76">76</td><td data-v="95">95</td><td data-v="44">44</td><td data-v="33">33</td><td data-v="6">6</td></tr>
+<tr data-name="yarn"><td data-v="71"><strong>71</strong></td>
+<th scope="row" data-v="yarn"><details><summary><code>yarn</code> <small>1.22.22</small></summary>
+<p>Not run without arguments, because that could deploy, install or start a session.</p><ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Help fits in 100 columns when piped</b> <span>Failed: 12 lines are wider than 100 columns (widest 143)</span></li><li class="f"><b>Unknown flags fail with a non-zero exit</b> <span>Failed: <code>yarn --mannerly-unknown-flag</code> exited 0</span></li><li class="f"><b>Respects NO_COLOR</b> <span>Failed: NO_COLOR=1 yarn --mannerly-unknown-flag still prints color</span></li><li class="w"><b>Nothing on stderr for --help and --version</b> <span>Warning: --help wrote to stderr: <code>! Corepack is about to download https://registry.yarnpkg.com/yarn/-/y…</code></span></li><li class="w"><b>Starts fast</b> <span>Warning: median 289 ms for <code>yarn --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly --no-bare yarn</code></p></details></th>
+<td data-v="84">84</td><td data-v="44">44</td><td data-v="75">75</td><td data-v="67">67</td><td data-v="4">4</td></tr>
+<tr data-name="rollup"><td data-v="67"><strong>67</strong></td>
+<th scope="row" data-v="rollup"><details><summary><code>rollup</code> <small>5.2.0</small></summary>
+<ul><li class="f"><b>Unknown flags fail with a non-zero exit</b> <span>Failed: <code>rollup --mannerly-unknown-flag</code> exited 0</span></li><li class="f"><b>No stack traces or crashes</b> <span>Failed: <code>rollup --mannerly-unknown-flag</code> printed a JavaScript stack trace</span></li><li class="f"><b>No escape codes when piped</b> <span>Failed: <code>rollup --mannerly-unknown-flag</code> has escape codes in a pipe</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 164 ms for <code>rollup --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly rollup</code></p></details></th>
+<td data-v="100">100</td><td data-v="0">0</td><td data-v="67">67</td><td data-v="79">79</td><td data-v="3">3</td></tr>
+<tr data-name="http-server"><td data-v="65"><strong>65</strong></td>
+<th scope="row" data-v="http-server"><details><summary><code>http-server</code> <small>14.1.1</small></summary>
+<ul><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="w"><b>Help fits in 100 columns when piped</b> <span>Warning: 1 line is wider than 100 columns (widest 104)</span></li><li class="f"><b>Unknown flags fail with a non-zero exit</b> <span>Failed: <code>http-server --mannerly-unknown-flag</code> was still running when stopped</span></li><li class="f"><b>No stack traces or crashes</b> <span>Failed: <code>http-server</code> printed a Node.js stack trace</span></li><li class="f"><b>Respects NO_COLOR</b> <span>Failed: NO_COLOR=1 http-server --mannerly-unknown-flag still prints color</span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="w"><b>Starts fast</b> <span>Warning: median 238 ms for <code>http-server --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly http-server</code></p></details></th>
+<td data-v="87">87</td><td data-v="0">0</td><td data-v="77">77</td><td data-v="79">79</td><td data-v="4">4</td></tr>
+<tr data-name="opencode"><td data-v="56"><strong>56</strong></td>
+<th scope="row" data-v="opencode"><details><summary><code>opencode</code> <small>1.19.6</small></summary>
+<p>Not run without arguments, because that could deploy, install or start a session.</p><ul><li class="f"><b>Help goes to stdout</b> <span>Failed: all of it went to stderr; <code>opencode --help | less</code> shows nothing</span></li><li class="f"><b>Help starts with a usage line</b> <span>Failed: no line starting with <code>Usage:</code></span></li><li class="f"><b>Help shows examples</b> <span>Failed: no examples in --help</span></li><li class="f"><b>Subcommands have their own --help</b> <span>Failed: <code>opencode completion --help</code> ended with exit 1</span></li><li class="w"><b>Help links to docs or support</b> <span>Warning: no URL in --help</span></li><li class="w"><b>Errors say what went wrong</b> <span>Warning: message doesn&#x27;t name the flag: <code>⠀                                ▄</code></span></li><li class="w"><b>Errors are short</b> <span>Warning: printed 53 lines for one bad flag</span></li><li class="w"><b>Usage errors exit with code 2</b> <span>Warning: exit 1</span></li><li class="f"><b>Typos in subcommands get a suggestion</b> <span>Failed: <code>opencode cmopletion</code> exited 0</span></li><li class="f"><b>No escape codes when piped</b> <span>Failed: <code>opencode cmopletion</code> has escape codes in a pipe</span></li><li class="f"><b>Respects NO_COLOR</b> <span>Failed: NO_COLOR=1 opencode --help still prints color</span></li><li class="f"><b>Plain text when TERM=dumb</b> <span>Failed: TERM=dumb opencode --help still prints color</span></li><li class="w"><b>Nothing on stderr for --help and --version</b> <span>Warning: --help wrote to stderr: <code>⠀                                ▄</code></span></li><li class="w"><b>Offers machine-readable output</b> <span>Warning: no --json or --format option in help</span></li><li class="f"><b>Starts fast</b> <span>Failed: median 745 ms for <code>opencode --version</code></span></li></ul>
+<p>Reproduce: <code>mannerly --no-bare opencode</code></p></details></th>
+<td data-v="57">57</td><td data-v="80">80</td><td data-v="31">31</td><td data-v="33">33</td><td data-v="9">9</td></tr>
+</tbody></table></div>
+<h2>How this was measured</h2>
+<p>Run on 22 December 2026 on an Intel Mac, one tool at a time, each in an empty home folder with no logins. Scores come from mannerly v0.1.1, which fixes three bugs this survey found in mannerly itself. Startup time depends on the machine, so a tool near the limit can move a few points between runs.</p>
+<p>Left out: <code>gemini</code>, whose score changed too much between runs, and GitHub's <code>copilot</code>, which doesn't start on this Mac.</p>
+<p>A score is about command-line behavior, not whether a tool is good. Think one is wrong? <a href="https://github.com/Baimmmss/mannerly/issues/new?template=false-positive.yml">Report it</a> and it will be rechecked.</p>
+</main><script>
+const body=document.querySelector("tbody"),rows=[...body.rows],heads=[...document.querySelectorAll("thead th")],q=document.getElementById("q"),count=document.getElementById("count");
+heads.forEach((h,i)=>h.firstElementChild.onclick=()=>{
+  const asc=h.ariaSort?h.ariaSort==="descending":i===1;
+  heads.forEach(x=>x.removeAttribute("aria-sort"));h.setAttribute("aria-sort",asc?"ascending":"descending");
+  const v=r=>r.cells[i].dataset.v;
+  rows.sort((a,b)=>(i===1?v(a).localeCompare(v(b)):v(a)-v(b))*(asc?1:-1));body.append(...rows);
+});
+const filter=()=>{let n=0;for(const r of rows){r.hidden=!r.dataset.name.includes(q.value.trim().toLowerCase());n+=!r.hidden}count.textContent=n?`Showing ${n} of ${rows.length} tools`:"No tool matches. Try a shorter name."};
+q.oninput=filter;filter();
+</script></body></html>

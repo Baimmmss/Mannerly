@@ -173,7 +173,8 @@ pub struct Help {
     pub subcommands: Vec<String>,
 }
 
-pub fn parse_help(raw: &str) -> Help {
+/// `command` is what the user typed, e.g. `["cargo", "clippy"]`.
+pub fn parse_help(raw: &str, command: &[&str]) -> Help {
     let s = strip_ansi(raw);
     let lower = s.to_lowercase();
     let lines: Vec<&str> = s.lines().collect();
@@ -212,7 +213,7 @@ pub fn parse_help(raw: &str) -> Help {
         has_examples,
         has_url,
         machine_output,
-        subcommands: subcommands(&lines),
+        subcommands: subcommands(&lines, command),
     }
 }
 
@@ -268,12 +269,14 @@ fn looks_like_command(word: &str) -> bool {
 }
 
 /// Command names listed under a "Commands:"-style heading.
-fn subcommands(lines: &[&str]) -> Vec<String> {
+fn subcommands(lines: &[&str], command: &[&str]) -> Vec<String> {
     let mut found: Vec<String> = Vec::new();
     let mut in_section = false;
+    let mut indent = None;
     for line in lines {
         if is_command_header(line) {
             in_section = true;
+            indent = None;
             continue;
         }
         if is_other_header(line) {
@@ -287,6 +290,11 @@ fn subcommands(lines: &[&str]) -> Vec<String> {
         if !indented {
             continue;
         }
+        // Wrapped descriptions sit further right than the first entry.
+        let depth = line.len() - line.trim_start().len();
+        if depth > *indent.get_or_insert(depth) + 4 {
+            continue;
+        }
         let trimmed = line.trim();
         // "access, adduser, audit," style lists.
         if trimmed.contains(", ") && !trimmed.contains("  ") {
@@ -297,7 +305,11 @@ fn subcommands(lines: &[&str]) -> Vec<String> {
             }
             continue;
         }
-        let first = trimmed.split_whitespace().next().unwrap_or("");
+        // "wrangler dev   Start ..." repeats the command before the name.
+        let first = trimmed
+            .split_whitespace()
+            .find(|w| !command.contains(w))
+            .unwrap_or("");
         // "build, b   Compile ..." lists an alias after the name.
         let name = first.trim_end_matches(',');
         if looks_like_command(name) {
@@ -379,7 +391,7 @@ mod tests {
     #[test]
     fn parses_clap_style_help() {
         let help = "Does things\n\nUsage: tool [OPTIONS] <COMMAND>\n\nCommands:\n  build, b  Compile\n  run       Run it\n  help      Print help\n\nOptions:\n  -q, --quiet  Shh\n  --json  JSON\n";
-        let h = parse_help(help);
+        let h = parse_help(help, &["tool"]);
         assert!(h.has_usage && h.machine_output && !h.has_examples);
         assert_eq!(h.subcommands, ["build", "run", "help"]);
     }
@@ -387,8 +399,22 @@ mod tests {
     #[test]
     fn parses_git_style_help() {
         let help = "usage: git [-v | --version]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository\n   init      Create an empty Git repository\n\nwork on the current change\n   add       Add file contents\n";
-        let h = parse_help(help);
+        let h = parse_help(help, &["tool"]);
         assert_eq!(h.subcommands, ["clone", "init", "add"]);
+    }
+
+    #[test]
+    fn parses_commands_listed_with_the_tool_name() {
+        let help = "Commands:\n  gemini [query..]  Launch  [default]\n  gemini mcp        Manage servers\n  gemini hooks <command>  Manage hooks\n";
+        assert_eq!(parse_help(help, &["gemini"]).subcommands, ["mcp", "hooks"]);
+        let nested = "Commands:\n  tool db push  Push\n";
+        assert_eq!(parse_help(nested, &["tool", "db"]).subcommands, ["push"]);
+    }
+
+    #[test]
+    fn wrapped_descriptions_are_not_commands() {
+        let help = "Commands:\n  clean   Clear cache for recipes whose path\n          begins with a prefix\n  list    List recipes\n";
+        assert_eq!(parse_help(help, &["tool"]).subcommands, ["clean", "list"]);
     }
 
     #[test]

@@ -1,6 +1,6 @@
 [package]
 name = "mannerly"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.88"
 description = "Lighthouse for command-line tools: scores any CLI on help, errors, pipes, colors, speed and Ctrl-C, then tells you how to fix it."

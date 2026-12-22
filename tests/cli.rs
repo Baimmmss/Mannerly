@@ -73,6 +73,12 @@ fn rude_tool_gets_caught() {
 }
 
 #[test]
+fn overlapping_runs_do_not_share_a_folder() {
+    let r = report(&["--json", &fixture("loner.sh")]);
+    assert_eq!(status(&r, "errors.no-traceback"), "pass");
+}
+
+#[test]
 fn ignoring_ctrl_c_fails() {
     let r = report(&["--json", "--timeout", "2", &fixture("stubborn.sh")]);
     assert_eq!(status(&r, "robust.ctrl-c"), "fail");
