@@ -9,9 +9,11 @@ Set Theme "Catppuccin Mocha"
 Set Padding 16
 Set TypingSpeed 60ms
 
-Type "mannerly pip3"
+Type "mannerly jq"
+Enter
+Sleep 2.5s
+Type "clear"
+Enter
+Type "mannerly rollup"
 Enter
 Sleep 9s
-Type "mannerly --explain output.closed-pipe"
-Enter
-Sleep 4s

@@ -12,7 +12,7 @@ scores it from 0 to 100, and tells you exactly how to fix what's wrong.
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![manners](assets/badge.svg)](https://github.com/Baimmmss/mannerly)
 
-<img src="assets/screenshot.svg" alt="mannerly checking pip3: score 87, with failures for missing examples and a Python traceback when the output pipe closes" width="820">
+<img src="assets/demo.gif" alt="Terminal demo: mannerly gives jq 100 out of 100, then gives rollup 67 because an unknown flag exits 0, prints a stack trace and leaves color codes in a pipe" width="820">
 
 </div>
 
