@@ -150,7 +150,7 @@ Exit codes: `0` done, `1` below `--min-score` or the command couldn't run, `2` b
 ## In CI
 
 ```yaml
-- uses: Baimmmss/mannerly@v0.1.0
+- uses: Baimmmss/mannerly@v0.1.1
   with:
     command: ./target/release/mytool
     min-score: 90

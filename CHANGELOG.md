@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.1.1
 
 - Fixed: tools that list commands with their own name (`wrangler dev`, `bundle install`) were tested as `wrangler wrangler`.
 - Fixed: overlapping runs shared one folder, so tools that write to the current folder (`tox`) could crash and lose points.
