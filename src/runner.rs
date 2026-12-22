@@ -3,7 +3,7 @@
 use crate::probe::{self, Mode, Outcome, Spec, Target};
 use crate::text::{self, Help};
 use std::collections::BTreeSet;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::time::Duration;
 
 /// The flag we pass to see how the tool handles an unknown option.
@@ -238,7 +238,14 @@ pub fn collect(
         probe::run(target, &Spec::new(args, Mode::Pipe, t, dir.to_path_buf()))
     };
 
-    let help_info = text::parse_help(&help.combined());
+    let program = Path::new(&target.program)
+        .file_stem()
+        .and_then(|n| n.to_str())
+        .unwrap_or(&target.program);
+    let command: Vec<&str> = std::iter::once(program)
+        .chain(target.prefix.iter().map(String::as_str))
+        .collect();
+    let help_info = text::parse_help(&help.combined(), &command);
     let sub = help_info
         .subcommands
         .iter()
@@ -253,36 +260,43 @@ pub fn collect(
     let bare_skipped_reason = bare_skip_reason(target, opts);
     let run_bare = bare_skipped_reason.is_none();
 
-    let pty = |args: &[&str], cols: u16| {
+    // The runs below overlap, so each gets its own folder: two `tox` runs sharing one crash.
+    let fresh = |name: &str| {
+        let dir = work.join(name);
+        let _ = std::fs::create_dir_all(&dir);
+        dir
+    };
+    let pty = |args: &[&str], dir: &str| {
         Spec::new(
             args,
             Mode::Pty {
-                cols,
+                cols: 100,
                 rows: 30,
                 ctrl_c_after: None,
             },
             t,
-            work.to_path_buf(),
+            fresh(dir),
         )
     };
     let run = |spec: Spec| probe::run(target, &spec);
-    let work_buf: PathBuf = work.to_path_buf();
 
     std::thread::scope(|s| {
-        let bad_flag = s.spawn(|| pipe(&[BOGUS_FLAG], work));
-        let bare = s.spawn(|| run_bare.then(|| pipe(&[], work)));
-        let help_pty = s.spawn(|| run(pty(&["--help"], 100)));
-        let help_pty_no_color = s.spawn(|| run(pty(&["--help"], 100).env("NO_COLOR", Some("1"))));
-        let help_pty_dumb = s.spawn(|| run(pty(&["--help"], 100).env("TERM", Some("dumb"))));
-        let bad_flag_pty = s.spawn(|| run(pty(&[BOGUS_FLAG], 100)));
+        let bad_flag = s.spawn(|| pipe(&[BOGUS_FLAG], &fresh("flag")));
+        let bare = s.spawn(|| run_bare.then(|| pipe(&[], &fresh("bare"))));
+        let help_pty = s.spawn(|| run(pty(&["--help"], "help-pty")));
+        let help_pty_no_color =
+            s.spawn(|| run(pty(&["--help"], "help-pty-nc").env("NO_COLOR", Some("1"))));
+        let help_pty_dumb =
+            s.spawn(|| run(pty(&["--help"], "help-pty-dumb").env("TERM", Some("dumb"))));
+        let bad_flag_pty = s.spawn(|| run(pty(&[BOGUS_FLAG], "flag-pty")));
         let bad_flag_pty_no_color =
-            s.spawn(|| run(pty(&[BOGUS_FLAG], 100).env("NO_COLOR", Some("1"))));
+            s.spawn(|| run(pty(&[BOGUS_FLAG], "flag-pty-nc").env("NO_COLOR", Some("1"))));
         let closed_stdout = s.spawn(|| {
             run(Spec::new(
                 &["--help"],
                 Mode::ClosedStdout,
                 t,
-                work_buf.clone(),
+                fresh("closed"),
             ))
         });
         let bare_pty = s.spawn(|| {
@@ -295,20 +309,20 @@ pub fn collect(
                         ctrl_c_after: Some(ctrl_c_after),
                     },
                     t + Duration::from_secs(4),
-                    work_buf.clone(),
+                    fresh("bare-pty"),
                 ))
             })
         });
         let sub_help = s.spawn(|| {
             sub.map(|name| {
-                let o = pipe(&[name.as_str(), "--help"], work);
+                let o = pipe(&[name.as_str(), "--help"], &fresh("sub"));
                 (name, o)
             })
         });
         let typo = s.spawn(|| {
             typo_source.and_then(|name| {
                 let typo = text::typo_of(&name, &help_info.subcommands)?;
-                let o = pipe(&[typo.as_str()], work);
+                let o = pipe(&[typo.as_str()], &fresh("typo"));
                 Some((name, typo, o))
             })
         });

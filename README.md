@@ -36,6 +36,8 @@ The rules for all of this are written down ([clig.dev](https://clig.dev), [no-co
 
 ## How do well-known tools score?
 
+**[See all 101 tools, with every failed check](https://baimmmss.github.io/Mannerly/)**. A sample, scored with v0.1.0:
+
 Run on macOS 26 with the tools' default versions. `ls`, `cat` and `grep` are the BSD versions, which have no `--help` or `--version`. Startup times vary a little from run to run, so a tool near the 150 ms line can move a few points.
 
 | Score | Command | Help | Errors | Output | Robustness | Failed checks |
